@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ service.op_name }} | Grand Line Cloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">⚓</span>
+            <span class="nav-title">Grand Line Cloud</span>
+            <span class="nav-subtitle">AWS × One Piece</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link"><i class="fas fa-map"></i> World Map</a>
+            <a href="/playground" class="nav-link"><i class="fas fa-gamepad"></i> Playground</a>
+        </div>
+    </nav>
+
+    <div class="service-detail">
+        <!-- Header -->
+        <div class="detail-header" style="--svc-color: {{ service.color }}">
+            <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to World Map</a>
+            <div class="detail-icon" style="background: {{ service.color }}">
+                <i class="fas fa-{{ service.icon }}"></i>
+            </div>
+            <h1>{{ service.aws_name }}</h1>
+            <div class="detail-op-name">= {{ service.op_name }}</div>
+        </div>
+
+        <!-- Two-column explanation -->
+        <div class="explanation-grid">
+            <div class="explanation-card aws-card">
+                <h2><i class="fab fa-aws"></i> AWS Explanation</h2>
+                <p>{{ service.aws_explanation }}</p>
+            </div>
+            <div class="explanation-card op-card">
+                <h2>🏴‍☠️ One Piece Explanation</h2>
+                <p>{{ service.op_explanation }}</p>
+            </div>
+        </div>
+
+        <!-- Analogy Table -->
+        <div class="analogy-section">
+            <h2><i class="fas fa-exchange-alt"></i> Detailed Mapping</h2>
+            <div class="analogy-cards">
+                {% for item in service.analogy_details %}
+                <div class="analogy-card">
+                    <div class="analogy-aws">
+                        <span class="analogy-label">AWS</span>
+                        <span class="analogy-text">{{ item.aws }}</span>
+                    </div>
+                    <div class="analogy-arrow"><i class="fas fa-arrows-alt-h"></i></div>
+                    <div class="analogy-op">
+                        <span class="analogy-label">One Piece</span>
+                        <span class="analogy-text">{{ item.op }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Try it section (only for supported services) -->
+        {% if service_id in ['s3', 'ec2', 'lambda', 'dynamodb', 'sqs'] %}
+        <div class="try-section">
+            <h2><i class="fas fa-play-circle"></i> Try It Out!</h2>
+            <p>Head to the <a href="/playground">Playground</a> to use this service interactively!</p>
+            <a href="/playground" class="btn btn-primary"><i class="fas fa-gamepad"></i> Open Playground</a>
+        </div>
+        {% endif %}
+
+        <!-- Other Services -->
+        <div class="other-services">
+            <h2>Explore Other Services</h2>
+            <div class="other-services-grid">
+                {% for sid, svc in all_services.items() %}
+                {% if sid != service_id %}
+                <a href="/service/{{ sid }}" class="other-service-link" style="border-left: 4px solid {{ svc.color }}">
+                    <i class="fas fa-{{ svc.icon }}" style="color: {{ svc.color }}"></i>
+                    <span>{{ svc.op_name }}</span>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>⚓ Grand Line Cloud - An educational project mapping AWS to One Piece ⚓</p>
+    </footer>
+</body>
+</html>

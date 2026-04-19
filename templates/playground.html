@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playground | Grand Line Cloud</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">⚓</span>
+            <span class="nav-title">Grand Line Cloud</span>
+            <span class="nav-subtitle">AWS × One Piece</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link"><i class="fas fa-map"></i> World Map</a>
+            <a href="/playground" class="nav-link active"><i class="fas fa-gamepad"></i> Playground</a>
+        </div>
+    </nav>
+
+    <div class="playground-container">
+        <h1 class="playground-title"><i class="fas fa-gamepad"></i> Grand Line Playground</h1>
+        <p class="playground-subtitle">Use AWS services in One Piece style! Everything here works like real AWS.</p>
+
+        <!-- Dashboard Metrics -->
+        <div class="dashboard" id="dashboard">
+            <div class="dash-card"><i class="fas fa-gem"></i><span class="dash-num" id="metricVaults">0</span><span class="dash-label">Treasure Vaults</span></div>
+            <div class="dash-card"><i class="fas fa-anchor"></i><span class="dash-num" id="metricCrew">0</span><span class="dash-label">Active Crew</span></div>
+            <div class="dash-card"><i class="fas fa-database"></i><span class="dash-num" id="metricTables">0</span><span class="dash-label">Poneglyphs</span></div>
+            <div class="dash-card"><i class="fas fa-comment-dots"></i><span class="dash-num" id="metricQueues">0</span><span class="dash-label">Den Den Mushi</span></div>
+            <div class="dash-card"><i class="fas fa-eye"></i><span class="dash-num" id="metricEvents">0</span><span class="dash-label">Haki Events</span></div>
+        </div>
+
+        <!-- Service Tabs -->
+        <div class="pg-tabs">
+            <button class="pg-tab active" data-tab="s3"><i class="fas fa-gem"></i> S3 - Treasure Vault</button>
+            <button class="pg-tab" data-tab="ec2"><i class="fas fa-anchor"></i> EC2 - Crew Members</button>
+            <button class="pg-tab" data-tab="lambda"><i class="fas fa-bolt"></i> Lambda - Devil Fruits</button>
+            <button class="pg-tab" data-tab="dynamodb"><i class="fas fa-database"></i> DynamoDB - Poneglyphs</button>
+            <button class="pg-tab" data-tab="sqs"><i class="fas fa-comment-dots"></i> SQS - Den Den Mushi</button>
+            <button class="pg-tab" data-tab="iam"><i class="fas fa-users"></i> IAM - Crew Roles</button>
+            <button class="pg-tab" data-tab="cloudwatch"><i class="fas fa-eye"></i> CloudWatch - Haki Logs</button>
+        </div>
+
+        <!-- ============ S3 TAB ============ -->
+        <div class="pg-panel active" id="panel-s3">
+            <div class="panel-header">
+                <h2><i class="fas fa-gem"></i> Treasure Vault (S3)</h2>
+                <p>Create treasure vaults (buckets) and store objects (treasure) inside them!</p>
+            </div>
+            <div class="panel-body">
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Vault Name (Bucket)</label>
+                        <input type="text" id="s3BucketName" placeholder="straw-hat-treasure" maxlength="63">
+                    </div>
+                    <button class="btn btn-primary" onclick="s3CreateBucket()"><i class="fas fa-plus"></i> Create Vault</button>
+                </div>
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Select Vault</label>
+                        <select id="s3BucketSelect"><option value="">-- Select Vault --</option></select>
+                    </div>
+                    <div class="action-group">
+                        <label>Treasure Key (filename)</label>
+                        <input type="text" id="s3ObjectKey" placeholder="gold-coin.txt">
+                    </div>
+                    <div class="action-group" style="flex:2">
+                        <label>Treasure Content</label>
+                        <input type="text" id="s3ObjectContent" placeholder="1000 gold coins from Skypiea!">
+                    </div>
+                    <button class="btn btn-primary" onclick="s3PutObject()"><i class="fas fa-upload"></i> Store Treasure</button>
+                </div>
+                <div class="result-area">
+                    <h3>Vault Contents</h3>
+                    <div id="s3Results" class="results-list">
+                        <p class="empty-state">No treasure vaults yet. Create one above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ EC2 TAB ============ -->
+        <div class="pg-panel" id="panel-ec2">
+            <div class="panel-header">
+                <h2><i class="fas fa-anchor"></i> Crew Recruitment (EC2)</h2>
+                <p>Launch crew members (EC2 instances) of different power levels!</p>
+            </div>
+            <div class="panel-body">
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Crew Member Name</label>
+                        <input type="text" id="ec2Name" placeholder="my-fighter" maxlength="50">
+                    </div>
+                    <div class="action-group">
+                        <label>Type (Power Level)</label>
+                        <select id="ec2Type">
+                            <option value="t2.micro">t2.micro - Cabin Boy (Coby)</option>
+                            <option value="t2.small">t2.small - Recruit (Helmeppo)</option>
+                            <option value="t2.medium">t2.medium - Marine Soldier</option>
+                            <option value="m5.large">m5.large - Marine Officer (Smoker)</option>
+                            <option value="c5.xlarge">c5.xlarge - Supernova (Law)</option>
+                            <option value="c5.2xlarge">c5.2xlarge - Warlord (Mihawk)</option>
+                            <option value="r5.xlarge">r5.xlarge - Yonko Commander (Katakuri)</option>
+                            <option value="c5.4xlarge">c5.4xlarge - Yonko (Kaido)</option>
+                            <option value="x1.16xlarge">x1.16xlarge - Pirate King (Roger)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="ec2Launch()"><i class="fas fa-rocket"></i> Recruit!</button>
+                </div>
+                <div class="result-area">
+                    <h3>Active Crew</h3>
+                    <div id="ec2Results" class="results-list">
+                        <p class="empty-state">No crew members yet. Recruit someone above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ LAMBDA TAB ============ -->
+        <div class="pg-panel" id="panel-lambda">
+            <div class="panel-header">
+                <h2><i class="fas fa-bolt"></i> Devil Fruit Powers (Lambda)</h2>
+                <p>Invoke Devil Fruit abilities (Lambda functions) - they transform your input!</p>
+            </div>
+            <div class="panel-body">
+                <div class="fruit-grid" id="fruitGrid">
+                    <!-- Loaded via JS -->
+                </div>
+                <div class="action-row">
+                    <div class="action-group" style="flex:2">
+                        <label>Input Payload</label>
+                        <input type="text" id="lambdaPayload" placeholder="I will become the Pirate King!" value="I will become the Pirate King!">
+                    </div>
+                    <button class="btn btn-primary" onclick="lambdaInvoke()"><i class="fas fa-bolt"></i> Activate Power!</button>
+                </div>
+                <div class="result-area">
+                    <h3>Execution Result</h3>
+                    <div id="lambdaResults" class="results-list">
+                        <p class="empty-state">Select a Devil Fruit and click "Activate Power!" to see the result.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ DYNAMODB TAB ============ -->
+        <div class="pg-panel" id="panel-dynamodb">
+            <div class="panel-header">
+                <h2><i class="fas fa-database"></i> Poneglyph Database (DynamoDB)</h2>
+                <p>Create indestructible Poneglyph tables and inscribe data on them!</p>
+            </div>
+            <div class="panel-body">
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Collection Name (Table)</label>
+                        <input type="text" id="ddbTableName" placeholder="rio-poneglyph" maxlength="50">
+                    </div>
+                    <div class="action-group">
+                        <label>Partition Key</label>
+                        <input type="text" id="ddbPartitionKey" placeholder="island" value="island">
+                    </div>
+                    <button class="btn btn-primary" onclick="ddbCreateTable()"><i class="fas fa-plus"></i> Carve Poneglyph</button>
+                </div>
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Select Collection</label>
+                        <select id="ddbTableSelect"><option value="">-- Select Collection --</option></select>
+                    </div>
+                    <div class="action-group">
+                        <label>Key Value</label>
+                        <input type="text" id="ddbKey" placeholder="alabasta">
+                    </div>
+                    <div class="action-group" style="flex:2">
+                        <label>Inscription (JSON data)</label>
+                        <input type="text" id="ddbData" placeholder='{"secret": "Ancient Weapon Pluton"}'>
+                    </div>
+                    <button class="btn btn-primary" onclick="ddbPutItem()"><i class="fas fa-pen-nib"></i> Inscribe</button>
+                </div>
+                <div class="result-area">
+                    <h3>Poneglyph Records</h3>
+                    <div id="ddbResults" class="results-list">
+                        <p class="empty-state">No Poneglyph collections yet. Carve one above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ SQS TAB ============ -->
+        <div class="pg-panel" id="panel-sqs">
+            <div class="panel-header">
+                <h2><i class="fas fa-comment-dots"></i> Den Den Mushi Queue (SQS)</h2>
+                <p>Create message queues and send/receive messages through transponder snails!</p>
+            </div>
+            <div class="panel-body">
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Queue Name</label>
+                        <input type="text" id="sqsQueueName" placeholder="straw-hat-orders" maxlength="50">
+                    </div>
+                    <button class="btn btn-primary" onclick="sqsCreateQueue()"><i class="fas fa-plus"></i> Create Queue</button>
+                </div>
+                <div class="action-row">
+                    <div class="action-group">
+                        <label>Select Queue</label>
+                        <select id="sqsQueueSelect"><option value="">-- Select Queue --</option></select>
+                    </div>
+                    <div class="action-group" style="flex:2">
+                        <label>Message</label>
+                        <input type="text" id="sqsMessage" placeholder="Luffy says: MEAT!!!">
+                    </div>
+                    <button class="btn btn-primary" onclick="sqsSend()"><i class="fas fa-paper-plane"></i> Send</button>
+                    <button class="btn btn-secondary" onclick="sqsReceive()"><i class="fas fa-inbox"></i> Receive</button>
+                </div>
+                <div class="result-area">
+                    <h3>Queue Messages</h3>
+                    <div id="sqsResults" class="results-list">
+                        <p class="empty-state">No Den Den Mushi queues yet. Create one above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ IAM TAB ============ -->
+        <div class="pg-panel" id="panel-iam">
+            <div class="panel-header">
+                <h2><i class="fas fa-users"></i> Crew Roles (IAM)</h2>
+                <p>See how each crew member's role maps to AWS IAM permissions. Remember: Least Privilege!</p>
+            </div>
+            <div class="panel-body">
+                <div id="iamResults" class="results-list iam-grid">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ CLOUDWATCH TAB ============ -->
+        <div class="pg-panel" id="panel-cloudwatch">
+            <div class="panel-header">
+                <h2><i class="fas fa-eye"></i> Observation Haki (CloudWatch)</h2>
+                <p>Monitor all activity across your Grand Line Cloud! Every action is logged here.</p>
+            </div>
+            <div class="panel-body">
+                <div class="action-row">
+                    <button class="btn btn-primary" onclick="loadLogs()"><i class="fas fa-sync"></i> Refresh Haki</button>
+                    <div class="action-group">
+                        <label>Filter by Service</label>
+                        <select id="cwFilter" onchange="loadLogs()">
+                            <option value="">All Services</option>
+                            <option value="S3">S3 - Treasure Vault</option>
+                            <option value="EC2">EC2 - Crew</option>
+                            <option value="Lambda">Lambda - Devil Fruit</option>
+                            <option value="DynamoDB">DynamoDB - Poneglyph</option>
+                            <option value="SQS">SQS - Den Den Mushi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="result-area">
+                    <h3>Event Log</h3>
+                    <div id="cwResults" class="results-list log-list">
+                        <p class="empty-state">No events yet. Use other services to generate logs!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Output Toast -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <footer class="footer">
+        <p>⚓ Grand Line Cloud - An educational project mapping AWS to One Piece ⚓</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Line Cloud ⚓ Learn AWS Through One Piece</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-logo">⚓</span>
+            <span class="nav-title">Grand Line Cloud</span>
+            <span class="nav-subtitle">AWS × One Piece</span>
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active"><i class="fas fa-map"></i> World Map</a>
+            <a href="/playground" class="nav-link"><i class="fas fa-gamepad"></i> Playground</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Set Sail for the Cloud!</div>
+            <h1>Welcome to the <span class="highlight">Grand Line Cloud</span></h1>
+            <p class="hero-text">
+                Learn Amazon Web Services through the world of <strong>One Piece</strong>!
+                Each AWS service is mapped to a One Piece concept, making cloud computing
+                as exciting as sailing the Grand Line. Try them out in the <strong>Playground</strong>!
+            </p>
+            <div class="hero-stats" id="heroStats">
+                <div class="stat-card">
+                    <div class="stat-number" id="statServices">{{ services|length }}</div>
+                    <div class="stat-label">AWS Services</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Adventure</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Seas + Grand Line</div>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#services" class="btn btn-primary"><i class="fas fa-compass"></i> Explore Services</a>
+                <a href="/playground" class="btn btn-secondary"><i class="fas fa-anchor"></i> Try Playground</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="jolly-roger">☠️</div>
+            <div class="cloud-icon">☁️</div>
+        </div>
+    </header>
+
+    <!-- How it works -->
+    <section class="how-it-works">
+        <h2><i class="fas fa-question-circle"></i> How Does This Work?</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Learn</h3>
+                <p>Each AWS service is explained using One Piece analogies. EC2 = Crew Members, S3 = Treasure Vaults, Lambda = Devil Fruits!</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Compare</h3>
+                <p>Side-by-side comparisons show exactly how AWS concepts map to the One Piece world.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Try It!</h3>
+                <p>Use the Playground to actually create resources, invoke functions, and see how AWS works - all in One Piece terms!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AWS/OP World Map -->
+    <section class="world-map" id="worldMap">
+        <h2><i class="fas fa-globe-americas"></i> Grand Line Cloud Regions</h2>
+        <p class="section-desc">Just like the One Piece world has seas and the Grand Line, AWS has regions spread across the globe!</p>
+        <div class="regions-grid" id="regionsGrid">
+            <!-- Loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="services-section" id="services">
+        <h2><i class="fas fa-cubes"></i> AWS Services × One Piece</h2>
+        <p class="section-desc">Click any service to dive deeper into how it works!</p>
+        <div class="services-grid">
+            {% for sid, svc in services.items() %}
+            <a href="/service/{{ sid }}" class="service-card" style="--card-color: {{ svc.color }}">
+                <div class="service-icon" style="background: {{ svc.color }}">
+                    <i class="fas fa-{{ svc.icon }}"></i>
+                </div>
+                <div class="service-info">
+                    <h3 class="service-aws-name">{{ svc.aws_name }}</h3>
+                    <div class="service-op-name">{{ svc.op_name }}</div>
+                    <p class="service-desc">{{ svc.op_explanation[:120] }}...</p>
+                </div>
+                <div class="service-arrow"><i class="fas fa-chevron-right"></i></div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Quick Reference -->
+    <section class="quick-ref">
+        <h2><i class="fas fa-book"></i> Quick Reference: AWS → One Piece</h2>
+        <div class="ref-table-wrap">
+            <table class="ref-table">
+                <thead>
+                    <tr>
+                        <th>AWS Concept</th>
+                        <th>One Piece Equivalent</th>
+                        <th>Why?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>AWS Account</td><td>Pirate Crew</td><td>Your own organization in the cloud</td></tr>
+                    <tr><td>Region</td><td>Sea (East/West/North/South Blue, Grand Line)</td><td>Geographic areas with separate resources</td></tr>
+                    <tr><td>Availability Zone</td><td>Island in a Sea</td><td>Isolated locations within a region</td></tr>
+                    <tr><td>EC2 Instance</td><td>Crew Member</td><td>Compute power with different abilities</td></tr>
+                    <tr><td>S3 Bucket</td><td>Treasure Vault</td><td>Store unlimited data durably</td></tr>
+                    <tr><td>Lambda Function</td><td>Devil Fruit Power</td><td>Event-triggered, serverless abilities</td></tr>
+                    <tr><td>DynamoDB Table</td><td>Poneglyph</td><td>Indestructible data storage</td></tr>
+                    <tr><td>VPC</td><td>Pirate Ship</td><td>Your private, isolated network</td></tr>
+                    <tr><td>IAM Role</td><td>Crew Position</td><td>Specific permissions for specific people</td></tr>
+                    <tr><td>Route 53</td><td>Log Pose</td><td>DNS navigation to the right destination</td></tr>
+                    <tr><td>SQS Queue</td><td>Den Den Mushi Queue</td><td>Reliable message delivery</td></tr>
+                    <tr><td>SNS Topic</td><td>Broadcast Den Den Mushi</td><td>Pub/sub notifications to everyone</td></tr>
+                    <tr><td>CloudWatch</td><td>Observation Haki</td><td>Monitor and sense everything</td></tr>
+                    <tr><td>Auto Scaling</td><td>Luffy's Gear System</td><td>Scale power up/down based on demand</td></tr>
+                    <tr><td>ELB</td><td>Luffy's Command Distribution</td><td>Distribute work across crew</td></tr>
+                    <tr><td>CloudFormation</td><td>Franky's Ship Blueprints</td><td>Infrastructure as Code</td></tr>
+                    <tr><td>Security Group</td><td>Armament Haki</td><td>Defense barrier around resources</td></tr>
+                    <tr><td>AWS Root Account</td><td>Gol D. Roger</td><td>Ultimate access - use sparingly!</td></tr>
+                    <tr><td>AWS Free Tier</td><td>East Blue</td><td>Where beginners start their journey</td></tr>
+                    <tr><td>AWS Billing</td><td>Nami's Treasure Management</td><td>Tracking costs (Nami never wastes beli!)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>⚓ Grand Line Cloud - An educational project mapping AWS to One Piece ⚓</p>
+        <p class="footer-quote">"A man's dream will never die!" - Blackbeard | "The cloud is the new Grand Line!" - Us</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        // Load regions
+        fetch('/api/architecture')
+            .then(r => r.json())
+            .then(data => {
+                const grid = document.getElementById('regionsGrid');
+                data.regions.forEach(r => {
+                    const card = document.createElement('div');
+                    card.className = 'region-card';
+                    card.innerHTML = `
+                        <h3>${r.name}</h3>
+                        <p>${r.description}</p>
+                        <div class="islands">${r.islands.map(i => `<span class="island-tag">${i}</span>`).join('')}</div>
+                    `;
+                    grid.appendChild(card);
+                });
+            });
+    </script>
+</body>
+</html>
